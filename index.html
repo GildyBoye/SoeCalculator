@@ -445,7 +445,8 @@ body[data-theme="purple"] { --gold:#9a4bc8; --gold2:#ba6ae2; --gold-dim:#5a287a;
                     <option value="distanceWeapons">Distance Weapons</option>
                     <option value="wands">Wands and Rods</option>
                     <option value="armours">Helmets &amp; Armours</option>
-                    <option value="boots">Boots &amp; Legs</option>
+                    <option value="legs">Legs</option>
+                    <option value="boots">Boots</option>
                     <option value="shields">Shields</option>
                     <option value="accessories">Rings &amp; Necklaces</option>
                 </select>
@@ -1123,6 +1124,14 @@ body[data-theme="purple"] { --gold:#9a4bc8; --gold2:#ba6ae2; --gold-dim:#5a287a;
             "Extra Experience ":                                            { value: 0.005,  unit: "%", min: 0 },
             "Physical / Elemental Protection ":                            { unit: "%", formula: protPhys },
             "Fire / Ice / Earth / Death / Holy / Energy Protection ":      { unit: "%", formula: protElem }
+        },
+        legs: {
+            "HP ":                                                          { value: 0.0117, unit: "%", min: 0 },
+            "MP ":                                                          { value: 0.0205, unit: "%", min: 0 },
+            "Extra Experience ":                                            { value: 0.005,  unit: "%", min: 0 },
+            "Physical / Elemental Protection ":                            { unit: "%", formula: protPhys },
+            "Fire / Ice / Earth / Death / Holy / Energy Protection ":      { unit: "%", formula: protElem },
+            "Speed ":                                                       { value: 0.075,  unit: "",  min: 0 }
         },
         boots: {
             "HP ":                                                          { value: 0.0117, unit: "%", min: 0 },
