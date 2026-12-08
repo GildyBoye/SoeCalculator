@@ -705,10 +705,6 @@ body[data-theme="purple"] { --gold:#9a4bc8; --gold2:#ba6ae2; --gold-dim:#5a287a;
 <canvas id="sprite-stage" style="position:fixed;bottom:0;left:0;width:100%;height:64px;pointer-events:none;z-index:50;image-rendering:pixelated;"></canvas>
 
 <script>
-    // Shared protection formulas
-    const protPhys = i => Math.floor(1 + ((Math.min(i, 439) - 1) * 0.01));
-    const protElem = i => Math.floor(1 + ((Math.min(i, 439) - 1) * 0.02));
-
     // Inline error helpers
     function showError(id, msg) {
         const el = document.getElementById(id);
@@ -1072,88 +1068,57 @@ body[data-theme="purple"] { --gold:#9a4bc8; --gold2:#ba6ae2; --gold-dim:#5a287a;
         document.getElementById('share-results').style.display = '';
     }
 
-    const attributes = {
-        meleeWeapons: {
-            "HP ":                                              { value: 0.0117, unit: "%", min: 0 },
-            "MP ":                                              { value: 0.0205, unit: "%", min: 0 },
-            "Extra Experience ":                                { value: 0.005,  unit: "%", min: 0 },
-            "Physical / Ice / Earth / Energy / Fire Damage ":  { value: 0.05,   unit: "%", min: 0, ceil: true },
-            "Elemental damage ":                                { value: 0.03,   unit: "%", min: 0, ceil: true },
-            "Chance to deal Double damage":                     { value: 0.01,   unit: "%", min: 0, ceil: true, cap: 5 },
-            "Damage taken recouped as life":                    { value: 0.058,  unit: "%", min: 0, ceil: true },
-            "Health on kill":                                   { value: 0.2,    unit: "",  min: 1 },
-            "1H / 2H / Melee Skill":                           { unit: "", formula: i => Math.min(5, Math.ceil(i / 100)) }
-        },
-        distanceWeapons: {
-            "HP ":                                                      { value: 0.0117, unit: "%", min: 0 },
-            "MP ":                                                      { value: 0.0205, unit: "%", min: 0 },
-            "Extra Experience ":                                        { value: 0.005,  unit: "%", min: 0 },
-            "Physical / Ice / Earth / Energy / Fire / Holy Damage ":   { value: 0.05,   unit: "%", min: 0, ceil: true },
-            "Elemental damage ":                                        { value: 0.03,   unit: "%", min: 0, ceil: true },
-            "Chance to deal Double damage":                             { value: 0.01,   unit: "%", min: 0, ceil: true, cap: 5 },
-            "Damage taken recouped as life":                            { value: 0.058,  unit: "%", min: 0, ceil: true },
-            "Health on kill":                                           { value: 0.2,    unit: "",  min: 1 },
-            "Distance":                                                 { unit: "", formula: i => Math.floor((i - 1) / 50) + 1 }
-        },
-        wands: {
-            "HP ":                                                      { value: 0.0117, unit: "%", min: 0 },
-            "MP ":                                                      { value: 0.0205, unit: "%", min: 0 },
-            "Extra Experience ":                                        { value: 0.005,  unit: "%", min: 0 },
-            "Physical / Ice / Earth / Energy / Fire / Death Damage ":  { value: 0.05,   unit: "%", min: 0, ceil: true },
-            "Elemental damage ":                                        { value: 0.03,   unit: "%", min: 0, ceil: true },
-            "Chance to deal Double damage":                             { value: 0.01,   unit: "%", min: 0, ceil: true, cap: 5 },
-            "Damage taken recouped as life":                            { value: 0.058,  unit: "%", min: 0, ceil: true },
-            "Spellcost Reduction":                                      { value: 0.034,  unit: "%", min: 0, ceil: true },
-            "Health on kill":                                           { value: 0.2,    unit: "",  min: 1 },
-            "Magic Level":                                              { unit: "", formula: i => Math.floor((i - 1) / 50) + 1 }
-        },
-        armours: {
-            "HP ":                                                          { value: 0.0117, unit: "%", min: 0 },
-            "MP ":                                                          { value: 0.0205, unit: "%", min: 0 },
-            "Extra Experience ":                                            { value: 0.005,  unit: "%", min: 0 },
-            "Physical / Elemental Protection ":                            { unit: "%", formula: protPhys },
-            "Fire / Ice / Earth / Death / Holy / Energy Protection ":      { unit: "%", formula: protElem }
-        },
-        legs: {
-            "HP ":                                                          { value: 0.0117, unit: "%", min: 0 },
-            "MP ":                                                          { value: 0.0205, unit: "%", min: 0 },
-            "Extra Experience ":                                            { value: 0.005,  unit: "%", min: 0 },
-            "Physical / Elemental Protection ":                            { unit: "%", formula: protPhys },
-            "Fire / Ice / Earth / Death / Holy / Energy Protection ":      { unit: "%", formula: protElem },
-            "Speed ":                                                       { value: 0.075,  unit: "",  min: 0 }
-        },
-        boots: {
-            "HP ":                                                          { value: 0.0117, unit: "%", min: 0 },
-            "MP ":                                                          { value: 0.0205, unit: "%", min: 0 },
-            "Extra Experience ":                                            { value: 0.005,  unit: "%", min: 0 },
-            "Physical / Elemental Protection ":                            { unit: "%", formula: protPhys },
-            "Fire / Ice / Earth / Death / Holy / Energy Protection ":      { unit: "%", formula: protElem },
-            "Speed ":                                                       { value: 0.075,  unit: "",  min: 0 },
-            "Increased gold Drop ":                                        { value: 0.03,   unit: "%", min: 0 }
-        },
-        shields: {
-            "HP ":                                                          { value: 0.0117, unit: "%", min: 0 },
-            "MP ":                                                          { value: 0.0205, unit: "%", min: 0 },
-            "Extra Experience ":                                            { value: 0.005,  unit: "%", min: 0 },
-            "Physical / Elemental Protection ":                            { unit: "%", formula: protPhys },
-            "Fire / Ice / Earth / Death / Holy / Energy Protection ":      { unit: "%", formula: protElem },
-            "Increased gold Drop ":                                        { value: 0.03,   unit: "%", min: 0 },
-            "Increased Healing ":                                          { value: 0.028,  unit: "%", min: 0 },
-            "Shielding":                                                    { unit: "", formula: i => Math.floor((i - 1) / 50) + 1 }
-        },
-        accessories: {
-            "HP ":                  { value: 0.0117, unit: "%", min: 0 },
-            "MP ":                  { value: 0.0205, unit: "%", min: 0 },
-            "Extra Experience ":   { value: 0.005,  unit: "%", min: 0 },
-            "Increased gold Drop ": { value: 0.03,  unit: "%", min: 0 },
-            "Increased Healing ":  { value: 0.028,  unit: "%", min: 0 },
-            "Max HP Buff ":        { value: 0.02,   unit: "%", min: 0 },
-            "Magic Level":         { unit: "", formula: i => Math.min(8, Math.floor((i - 1) / 50) + 1) },
-            "Distance":            { unit: "", formula: i => Math.min(8, Math.floor((i - 1) / 50) + 1) },
-            "One-handed skill":    { unit: "", formula: i => Math.min(5, Math.ceil(i / 100)) },
-            "Two-handed skill":    { unit: "", formula: i => Math.min(5, Math.ceil(i / 100)) }
-        }
+    // Attributes, from the server's improved_upgrade_system (resources/constants.lua + enchantment_allowed_equips.lua).
+    // A roll is 1..max in stored units; max = ceil(item level * perLevel), capped; some are stored in tenths.
+    const SLOT = { melee: 2, distance: 4, wand: 8, shield: 16, helmet: 32, armor: 64, legs: 128, boots: 256, ring: 512, necklace: 1024 };
+    const ACCESSORY = SLOT.ring | SLOT.necklace;
+    const ARMOUR = SLOT.shield | SLOT.helmet | SLOT.armor | SLOT.legs | SLOT.boots;
+    const WEAPON = SLOT.melee | SLOT.distance | SLOT.wand;
+    const ITEM_TYPE_SLOTS = {
+        meleeWeapons: SLOT.melee, distanceWeapons: SLOT.distance, wands: SLOT.wand, armours: SLOT.armor,
+        legs: SLOT.legs, boots: SLOT.boots, shields: SLOT.shield, accessories: SLOT.ring,
     };
+    const ENCHANTMENTS = [
+        { name: 'Max HP',               perLevel: 0.117,  cap: 50, tenths: true, unit: '%', slots: ACCESSORY | ARMOUR | WEAPON },
+        { name: 'Max MP',               perLevel: 0.0205, unit: '%', slots: ACCESSORY | ARMOUR | WEAPON },
+        { name: 'Extra Experience',     perLevel: 0.05,   cap: 15, tenths: true, unit: '%', slots: ACCESSORY | ARMOUR | WEAPON },
+        { name: 'Magic Level',          perLevel: 0.02,   unit: '', slots: ACCESSORY | SLOT.wand },
+        { name: 'One-Handed Fighting',  perLevel: 0.01,   unit: '', slots: ACCESSORY | SLOT.melee },
+        { name: 'Two-Handed Fighting',  perLevel: 0.01,   unit: '', slots: ACCESSORY | SLOT.melee },
+        { name: 'Melee Skills',         perLevel: 0.01,   unit: '', slots: SLOT.melee },
+        { name: 'Distance Fighting',    perLevel: 0.02,   unit: '', slots: ACCESSORY | SLOT.distance },
+        { name: 'Shielding',            perLevel: 0.02,   unit: '', slots: ACCESSORY | SLOT.shield },
+        { name: 'Physical', group: 'Damage', perLevel: 0.05, unit: '%', slots: WEAPON },
+        { name: 'Energy',   group: 'Damage', perLevel: 0.05, unit: '%', slots: WEAPON },
+        { name: 'Earth',    group: 'Damage', perLevel: 0.05, unit: '%', slots: WEAPON },
+        { name: 'Fire',     group: 'Damage', perLevel: 0.05, unit: '%', slots: WEAPON },
+        { name: 'Ice',      group: 'Damage', perLevel: 0.05, unit: '%', slots: WEAPON },
+        { name: 'Holy',     group: 'Damage', perLevel: 0.05, unit: '%', slots: SLOT.distance },
+        { name: 'Death',    group: 'Damage', perLevel: 0.05, unit: '%', slots: SLOT.wand },
+        { name: 'Elemental Damage',     perLevel: 0.03,   unit: '%', slots: WEAPON },
+        { name: 'Chance to deal Double Damage', perLevel: 0.01, unit: '%', slots: WEAPON },
+        { name: 'Damage taken recouped as life', perLevel: 0.058, unit: '%', slots: WEAPON },
+        { name: 'Health on Kill',       perLevel: 0.2,    unit: '', slots: WEAPON },
+        { name: 'Spellcost Reduction',  perLevel: 0.034,  unit: '%', slots: SLOT.wand | SLOT.distance },
+        { name: 'Physical Protection',  perLevel: 0.01,   unit: '%', slots: ARMOUR },
+        { name: 'Elemental Protection', perLevel: 0.01,   unit: '%', slots: ARMOUR },
+        { name: 'Fire',   group: 'Protection', perLevel: 0.02, unit: '%', slots: ARMOUR },
+        { name: 'Ice',    group: 'Protection', perLevel: 0.02, unit: '%', slots: ARMOUR },
+        { name: 'Earth',  group: 'Protection', perLevel: 0.02, unit: '%', slots: ARMOUR },
+        { name: 'Energy', group: 'Protection', perLevel: 0.02, unit: '%', slots: ARMOUR },
+        { name: 'Holy',   group: 'Protection', perLevel: 0.02, unit: '%', slots: ARMOUR },
+        { name: 'Death',  group: 'Protection', perLevel: 0.02, unit: '%', slots: ARMOUR },
+        { name: 'Speed',                perLevel: 0.075,  cap: 30, unit: '', slots: SLOT.legs | SLOT.boots },
+        { name: 'Increased Healing',    perLevel: 0.028,  unit: '%', slots: ACCESSORY | SLOT.shield },
+        { name: 'Increased Gold Drop',  perLevel: 0.03,   unit: '%', slots: ACCESSORY | SLOT.shield | SLOT.boots },
+        { name: 'Max HP Buff (5% on kill, 60s)', perLevel: 0.02, unit: '%', slots: ACCESSORY, minLevel: 30 },
+    ];
+
+    function enchantmentRange(enchantment, itemLevel) {
+        const stored = Math.min(enchantment.cap ?? Infinity, Math.ceil(itemLevel * enchantment.perLevel));
+        const scale = enchantment.tenths ? 10 : 1;
+        return `${1 / scale}${enchantment.unit} — ${stored / scale}${enchantment.unit}`;
+    }
 
     function changeType() {
         clearError('itemlevel');
@@ -1161,27 +1126,21 @@ body[data-theme="purple"] { --gold:#9a4bc8; --gold2:#ba6ae2; --gold-dim:#5a287a;
         const itemLevel = Number(document.getElementById('itemlevel').value);
         const attrList = document.getElementById('attr-results-list');
         if (!type) { showError('itemlevel', 'Select an item type.'); return; }
-        if (!Number.isFinite(itemLevel) || itemLevel < 1 || itemLevel > 439) { showError('itemlevel', 'Enter a level from 1 to 439.'); return; }
-        const typeAttrs = attributes[type];
+        if (!Number.isInteger(itemLevel) || itemLevel < 1 || itemLevel > 439) { showError('itemlevel', 'Enter a level from 1 to 439.'); return; }
+        const slot = ITEM_TYPE_SLOTS[type];
+        const rows = [];
+        for (const enchantment of ENCHANTMENTS) {
+            if (!(enchantment.slots & slot)) continue;
+            const value = itemLevel < (enchantment.minLevel ?? 0) ? `needs item level ${enchantment.minLevel}` : enchantmentRange(enchantment, itemLevel);
+            const grouped = enchantment.group && rows.find(row => row.group === enchantment.group && row.value === value);
+            if (grouped) grouped.names.push(enchantment.name);
+            else rows.push({ group: enchantment.group, names: [enchantment.name], value });
+        }
         attrList.innerHTML = '';
-        for (const attr in typeAttrs) {
-            const def = typeAttrs[attr];
-            let minValue, maxValue;
-            if (def.formula) {
-                minValue = def.formula(1);
-                maxValue = def.formula(itemLevel);
-            } else {
-                minValue = Math.max(def.min, Number((def.value).toFixed(2)));
-                maxValue = Math.max(def.min, Number((def.value * itemLevel).toFixed(2)));
-                if (attr === 'Extra Experience ') maxValue = Math.min(maxValue, 1.5);
-                if (attr === 'HP ') maxValue = Math.min(maxValue, 5.0);
-                if (def.ceil) { minValue = Math.max(1, Math.ceil(minValue)); maxValue = Math.max(1, Math.ceil(maxValue)); }
-                if (Number.isFinite(def.cap)) maxValue = Math.min(maxValue, def.cap);
-                if (def.unit === '') { minValue = Math.round(minValue); maxValue = Math.round(maxValue); }
-            }
+        for (const { group, names, value } of rows) {
             const row = document.createElement('div'); row.className = 'attr-row';
-            const name = document.createElement('span'); name.className = 'attr-name'; name.textContent = attr.trim();
-            const val = document.createElement('span'); val.className = 'attr-val'; val.textContent = `${minValue}${def.unit} — ${maxValue}${def.unit}`;
+            const name = document.createElement('span'); name.className = 'attr-name'; name.textContent = names.join(' / ') + (group ? ` ${group}` : '');
+            const val = document.createElement('span'); val.className = 'attr-val'; val.textContent = value;
             row.append(name, val); attrList.appendChild(row);
         }
         document.getElementById('attr-results').style.display = '';
