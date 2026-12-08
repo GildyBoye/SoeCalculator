@@ -597,7 +597,7 @@ body[data-theme="purple"] { --gold:#9a4bc8; --gold2:#ba6ae2; --gold-dim:#5a287a;
                     </div>
                 </div>
                 <div id="exp-stages" class="attribute-list-display"></div>
-                <p style="margin-top:14px;font-size:.85rem;color:var(--text-dim);">Each stage applies to the level you are at when the experience is gained. Base exp is what monsters show before the server rate and your bonuses.</p>
+                <p style="margin-top:14px;font-size:.85rem;color:var(--text-dim);">Each stage applies to the level you are at when the experience is gained. Base exp is what monsters show before the server rate and your bonuses. Extra exp adds on top of the rate (1.4x with 10% extra gives 1.5x), not multiplied by it.</p>
             </div>
         </div>
     </div>
@@ -965,7 +965,7 @@ body[data-theme="purple"] { --gold:#9a4bc8; --gold2:#ba6ae2; --gold-dim:#5a287a;
             const stage = stageFor(level);
             if (!stage) { showError('expStages', `No stage covers level ${level}.`); return; }
             const needed = expForLevel(level + 1) - expForLevel(level);
-            const base = needed / (stage.rate * (1 + bonus / 100));
+            const base = needed / (stage.rate + bonus / 100);
             baseExp += base;
             const band = bands.get(stage) || { from: level, to: level + 1, needed: 0, base: 0 };
             band.to = level + 1;
