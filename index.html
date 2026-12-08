@@ -756,34 +756,26 @@ body[data-theme="purple"] { --gold:#9a4bc8; --gold2:#ba6ae2; --gold-dim:#5a287a;
         document.getElementById('ilvl-results').style.display = '';
     }
 
-    // Upgrade planner: chance and pity per step are keyed by the level being upgraded from (+N -> +N+1)
-    const UPGRADE_STEPS = {
-        0:  { chance: 90, pity: 4.75, pityEstimated: true },
-        1:  { chance: 80, pity: 4.25, pityEstimated: true },
-        2:  { chance: 70, pity: 3.75, pityEstimated: true },
-        3:  { chance: 60, pity: 3.25 },
-        4:  { chance: 50, pity: 2.75 },
-        5:  { chance: 40, pity: 2.25 },
-        6:  { chance: 15, pity: 1.00, destroys: true },
-        7:  { chance: 10, pity: 0.75, destroys: true },
-        8:  { chance: 5,  pity: 0.50, destroys: true },
-        9:  { chance: 5,  pity: 0.50, destroys: true },
-        10: { chance: 5,  pity: 0,    destroys: true },
-    };
-    const UPGRADE_PITY_CAP = 35;
+    // Upgrade planner, from the server's upgrade_level.lua: keyed by the level being upgraded from (+N -> +N+1).
+    // Each failure adds chance / 5 * 0.25 + 0.25, capped at 20 failures' worth or 100%; no pity from +10 up.
+    const UPGRADE_CHANCES = [90, 80, 70, 60, 50, 40, 15, 10, 5, 5, 5];
+    const UPGRADE_STEPS = Object.fromEntries(UPGRADE_CHANCES.map((chance, level) => {
+        const pity = level < 10 ? chance / 5 * 0.25 + 0.25 : 0;
+        return [level, { chance, pity, pityCap: Math.min(pity * 20, 100 - chance), destroys: level >= 6 }];
+    }));
     const UPGRADE_MAX = {
         gear:      { common: 7, rare: 8, epic: 9, legendary: 10, mythic: 11 },
         accessory: { common: 2, rare: 3, epic: 4, legendary: 5,  mythic: 6 },
     };
     const pct = n => `${Number(n.toFixed(2))}%`;
 
-    // expected attempts when every failure adds the pity step, capped at +35%
+    // expected attempts when every failure adds the pity step, up to the step's cap
     function expectedAttempts(step) {
         let expected = 0;
         let reachChance = 1;
         for (let attempt = 0; reachChance > 1e-9 && attempt < 10000; attempt++) {
             expected += reachChance;
-            const chance = Math.min(step.chance + attempt * step.pity, step.chance + UPGRADE_PITY_CAP, 100) / 100;
+            const chance = (step.chance + Math.min(attempt * step.pity, step.pityCap)) / 100;
             reachChance *= 1 - chance;
         }
         return expected;
@@ -804,14 +796,12 @@ body[data-theme="purple"] { --gold:#9a4bc8; --gold2:#ba6ae2; --gold-dim:#5a287a;
         const rows = [];
         let crystals = 0;
         let catalysts = 0;
-        let estimated = false;
         for (let level = from; level < to; level++) {
             const step = UPGRADE_STEPS[level];
-            estimated = estimated || step.pityEstimated;
             const attempts = expectedAttempts(step);
             crystals += attempts;
             if (step.destroys) catalysts += attempts - 1;
-            const pity = step.pity ? `+${pct(step.pity)}${step.pityEstimated ? '*' : ''}/fail` : 'no pity';
+            const pity = step.pity ? `+${pct(step.pity)}/fail, max ${pct(step.chance + step.pityCap)}` : 'no pity';
             rows.push(row(`+${level} → +${level + 1}`, `${pct(step.chance)} · ${pity} · ~${attempts.toFixed(1)} tries`));
         }
 
@@ -821,8 +811,7 @@ body[data-theme="purple"] { --gold:#9a4bc8; --gold2:#ba6ae2; --gold-dim:#5a287a;
         document.getElementById('upgrade-steps').innerHTML = rows.join('');
         document.getElementById('upgrade-notes').textContent =
             'Upgrade catalysts are required from +6 to +7 onwards: carry one for every attempt or a failure destroys the item. ' +
-            `Pity stacks on each failure (up to +${UPGRADE_PITY_CAP}%) and stays with the item until it succeeds.` +
-            (estimated ? ' * Pity for the first three steps (+0 to +3) is estimated from the later steps.' : '');
+            'Pity stacks on each failure (up to 20 failures, never past 100%) and stays with the item until it succeeds. +10 to +11 gets no pity.';
         document.getElementById('upgrade-results').style.display = '';
     }
 
